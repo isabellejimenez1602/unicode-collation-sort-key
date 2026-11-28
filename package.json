@@ -1,6 +1,6 @@
 {
   "name": "unicode-collation-sort-key",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Creates locale-independent comparison keys from strings using Unicode collation rules.",
   "type": "module",
   "main": "src/index.js",
