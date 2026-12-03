@@ -33,3 +33,10 @@ The default ordering places control characters first, then spaces and punctuatio
 ## The awkward edge
 
 This is not a conformant UCA implementation. Code points outside the small table are treated as unassigned and sort after everything else, and there is no normalisation step, so canonically equivalent strings that differ in composition (for example `"é"` as a single code point versus `"e"` followed by a combining acute accent) will not compare equal. If you need full UCA conformance, use a library that ships the DUCET table.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
